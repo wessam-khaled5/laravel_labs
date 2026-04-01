@@ -7,22 +7,24 @@
 
 <body class="bg-gray-100">
 
-<div class="mx-auto max-w-md px-4 py-8">
+<div class="max-w-md mx-auto p-6">
 
     <h1 class="text-2xl font-bold mb-6">Add Post</h1>
 
-    <form class="space-y-4 bg-white p-6 rounded-xl shadow">
+    <form action="/posts" method="POST"
+          class="bg-white p-6 rounded-xl shadow space-y-4">
+        @csrf
 
         <div>
-            <label class="text-sm font-medium">Title</label>
-            <input type="text"
-                   class="w-full border rounded-lg p-2 mt-1">
+            <label class="block text-sm font-medium">Title</label>
+            <input name="title"
+                   class="w-full border p-2 rounded-lg mt-1">
         </div>
 
         <div>
-            <label class="text-sm font-medium">Content</label>
-            <textarea
-                class="w-full border rounded-lg p-2 mt-1"></textarea>
+            <label class="block text-sm font-medium">Content</label>
+            <textarea name="content"
+                      class="w-full border p-2 rounded-lg mt-1"></textarea>
         </div>
 
         <button

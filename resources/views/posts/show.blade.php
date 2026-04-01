@@ -7,7 +7,7 @@
 
 <body class="bg-gray-100">
 
-<div class="mx-auto max-w-md px-4 py-8">
+<div class="max-w-md mx-auto p-6">
 
     <div class="bg-white p-6 rounded-xl shadow">
 
@@ -18,8 +18,8 @@
         </p>
 
         <a href="/posts"
-           class="mt-4 inline-block text-blue-600 hover:underline">
-            Back
+           class="mt-4 inline-block text-blue-600">
+            ← Back
         </a>
 
     </div>
