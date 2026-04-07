@@ -3,23 +3,22 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PostController;
 
-Route::get('/', function () {
-    return view('welcome');
+use Illuminate\Http\Request;
+use App\Models\Comment;
+
+Route::resource('posts', PostController::class);
+
+Route::get('/restore/{id}', function($id){
+    \App\Models\Post::withTrashed()->find($id)->restore();
+    return back();
 });
 
 
-Route::get('/posts', [PostController::class, 'index']);
+Route::post('/comments', function(Request $request){
+    Comment::create([
+        'content' => $request->content,
+        'post_id' => $request->post_id
+    ]);
 
-Route::get('/posts/create', [PostController::class, 'create']);
-
-Route::post('/posts', [PostController::class, 'store']);
-
-Route::get('/posts/{id}', [PostController::class, 'show'])
-    ->where('id', '[0-9]+');
-
-Route::get('/posts/{id}/edit', [PostController::class, 'edit']);
-
-Route::put('/posts/{id}', [PostController::class, 'update']);
-
-
-Route::delete('/posts/{id}', [PostController::class, 'destroy']);
+    return back();
+});

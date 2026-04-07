@@ -1,30 +1,46 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Post</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
+@extends('layout')
 
-<body class="bg-gray-100">
+@section('content')
 
-<div class="max-w-md mx-auto p-6">
+<div class="bg-white p-6 rounded-xl shadow">
 
-    <div class="bg-white p-6 rounded-xl shadow">
+    <h1 class="text-xl font-bold">{{ $post->title }}</h1>
 
-        <h1 class="text-xl font-bold">{{ $post['title'] }}</h1>
+    <p class="text-gray-600 mt-3">
+        {{ $post->description }}
+    </p>
 
-        <p class="text-gray-600 mt-3">
-            {{ $post['content'] }}
+    <p class="text-sm text-gray-500 mt-2">
+        By: {{ $post->user->name }}
+    </p>
+
+    <hr class="my-4">
+
+    <h3 class="font-bold">Comments</h3>
+
+    @foreach($post->comments as $comment)
+        <p class="bg-gray-100 p-2 rounded mt-2">
+            {{ $comment->content }}
         </p>
+    @endforeach
 
-        <a href="/posts"
-           class="mt-4 inline-block text-blue-600">
-            ← Back
-        </a>
+    <form method="POST" action="/comments" class="mt-4">
+    @csrf
 
-    </div>
+    <input name="content"
+           placeholder="Add comment"
+           class="border p-2 w-full rounded">
+
+    <input type="hidden" name="post_id" value="{{ $post->id }}">
+
+    <button class="bg-blue-600 text-white px-3 py-2 mt-2 rounded">
+        Add Comment
+    </button>
+
+    </form>
+
+    <a href="/posts" class="block mt-4 text-blue-600">Back</a>
 
 </div>
 
-</body>
-</html>
+@endsection
