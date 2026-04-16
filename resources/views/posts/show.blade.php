@@ -4,17 +4,17 @@
 
 <div class="bg-white p-6 rounded-xl shadow">
 
-    <h1 class="text-xl font-bold">{{ $post->title }}</h1>
+   <h1 class="text-xl font-bold">{{ $post->title }}</h1>
 
-    <p class="text-gray-600 mt-3">
-        {{ $post->description }}
-    </p>
+<p>{{ $post->description }}</p>
 
-    <p class="text-sm text-gray-500 mt-2">
-        By: {{ $post->user->name }}
-    </p>
+<p>{{ $post->user->name }}</p>
 
-    <hr class="my-4">
+{{-- 🔥 عرض الصورة --}}
+@if($post->image)
+    <img src="{{ asset('images/'.$post->image) }}"
+         class="w-48 mt-4 rounded">
+@endif
 
     <h3 class="font-bold">Comments</h3>
 
