@@ -17,6 +17,7 @@ return new class extends Migration
         $table->text('description');
         $table->foreignId('user_id')->constrained();
         $table->string('image')->nullable();
+        $table->string('slug')->unique();
         $table->softDeletes();
         $table->timestamps();
     });

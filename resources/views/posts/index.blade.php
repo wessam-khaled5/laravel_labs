@@ -18,6 +18,9 @@
     <h2 class="text-lg font-bold">{{ $post->title }}</h2>
 
     <p class="text-gray-600">{{ $post->description }}</p>
+    <p class="text-xs text-gray-400">
+    {{ $post->slug }}
+</p>
 
     <p class="text-sm text-gray-400">
         {{ $post->user->name ?? 'No User' }}
